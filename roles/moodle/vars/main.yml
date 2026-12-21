@@ -11,4 +11,4 @@ moodle_site_shortname: "Moodle"
 
 moodle_dir: "/srv/www/htdocs/moodle"
 moodle_data_dir: "/srv/www/moodledata"
-moodle_url: "https://download.moodle.org/download.php/direct/stable405/moodle-latest-405.tgz"
+moodle_url: "https://download.moodle.org/download.php/direct/stable500/moodle-latest-500.tgz"

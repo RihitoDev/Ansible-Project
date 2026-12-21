@@ -22,6 +22,8 @@
 
 - name: Abrir FTP en el firewall
   ansible.builtin.shell: >
-    if command -v firewall-cmd >/dev/null 2>&1; then
-    firewall-cmd --permanent --add-service=ftp && firewall-cmd --reload; fi
+    if systemctl is-active firewalld >/dev/null 2>&1; then
+    firewall-cmd --permanent --add-service=ftp &&
+    firewall-cmd --permanent --add-port=40000-40100/tcp &&
+    firewall-cmd --reload; fi
   changed_when: false

@@ -18,7 +18,7 @@
     (echo "{{ smb_password | default('samba123') }}"; echo "{{ smb_password | default('samba123') }}") | smbpasswd -s -a {{ smb_username | default('sambauser') }}
   register: smb_user_result
   changed_when: "'Added user' in smb_user_result.stdout or 'Password changed' in smb_user_result.stdout"
-  failed_when: smb_user_result.rc != 0 and 'Failed to add entry' in smb_user_result.stderr
+  failed_when: smb_user_result.rc != 0
 
 - name: Asegurar que el usuario de Samba este habilitado
   ansible.builtin.command: smbpasswd -e {{ smb_username | default('sambauser') }}

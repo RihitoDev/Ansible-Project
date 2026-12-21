@@ -78,6 +78,6 @@
 
 - name: Abrir HTTP en el firewall
   ansible.builtin.shell: >
-    if command -v firewall-cmd >/dev/null 2>&1; then
+    if systemctl is-active firewalld >/dev/null 2>&1; then
     firewall-cmd --permanent --add-service=http && firewall-cmd --reload; fi
   changed_when: false

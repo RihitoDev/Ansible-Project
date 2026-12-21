@@ -1,4 +1,9 @@
 ---
+- name: Reiniciar apache2
+  ansible.builtin.systemd:
+    name: apache2
+    state: restarted
+
 - name: Reiniciar smb
   ansible.builtin.systemd:
     name: smb

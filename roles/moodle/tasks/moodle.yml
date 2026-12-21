@@ -15,11 +15,17 @@
     group: www
     mode: '0770'
 
+- name: Verificar si Moodle ya esta extraido
+  ansible.builtin.stat:
+    path: "{{ moodle_dir }}/version.php"
+  register: moodle_version_file
+
 - name: Descargar paquete estable de Moodle
   ansible.builtin.get_url:
     url: "{{ moodle_url }}"
     dest: /tmp/moodle-latest.tgz
     mode: '0644'
+  when: not moodle_version_file.stat.exists
 
 - name: Descomprimir Moodle en el directorio web
   ansible.builtin.unarchive:
@@ -27,6 +33,7 @@
     dest: /srv/www/htdocs
     remote_src: true
     creates: "{{ moodle_dir }}/version.php"
+  register: moodle_extract
 
 - name: Asignar permisos al directorio de Moodle
   ansible.builtin.file:
@@ -34,6 +41,7 @@
     owner: wwwrun
     group: www
     recurse: true
+  when: moodle_extract.changed
 
 - name: Ejecutar instalador CLI de Moodle
   become: true

@@ -62,3 +62,9 @@
   failed_when: >-
     respuesta_php.status != 200 or
     respuesta_php.content | trim != 'ASO_OK'
+
+- name: Abrir HTTP en el firewall
+  ansible.builtin.shell: >
+    if systemctl is-active firewalld >/dev/null 2>&1; then
+    firewall-cmd --permanent --add-service=http && firewall-cmd --reload; fi
+  changed_when: false

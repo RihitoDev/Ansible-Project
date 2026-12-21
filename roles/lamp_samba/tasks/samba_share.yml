@@ -34,8 +34,8 @@
     enabled: true
     state: started
 
-- name: Abrir Samba en el firewall (si firewalld existe)
+- name: Abrir Samba en el firewall
   ansible.builtin.shell: >
-    if command -v firewall-cmd >/dev/null 2>&1; then
+    if systemctl is-active firewalld >/dev/null 2>&1; then
     firewall-cmd --permanent --add-service=samba && firewall-cmd --reload; fi
   changed_when: false

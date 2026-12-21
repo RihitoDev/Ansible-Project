@@ -1,5 +1,8 @@
 ---
-- name: Instalar PhpMyAdmin
-  zypper:
-    name: phpmyadmin
+- name: Instalar phpMyAdmin
+  ansible.builtin.zypper:
+    name:
+      - phpMyAdmin
+      - phpMyAdmin-apache
     state: present
+  notify: Reiniciar apache2
