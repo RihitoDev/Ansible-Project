@@ -1,0 +1,29 @@
+---
+- name: Instalar MariaDB
+  ansible.builtin.zypper:
+    name:
+      - mariadb
+      - mariadb-client
+    state: present
+
+- name: Habilitar e iniciar MariaDB
+  ansible.builtin.systemd:
+    name: mysql
+    enabled: true
+    state: started
+
+- name: Crear base de datos de Moodle
+  ansible.builtin.command:
+    argv:
+      - mysql
+      - -e
+      - "CREATE DATABASE IF NOT EXISTS {{ moodle_db_name }} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+  changed_when: false
+
+- name: Crear usuario de base de datos para Moodle y otorgar permisos
+  ansible.builtin.command:
+    argv:
+      - mysql
+      - -e
+      - "CREATE USER IF NOT EXISTS '{{ moodle_db_user }}'@'localhost' IDENTIFIED BY '{{ moodle_db_password }}'; GRANT ALL PRIVILEGES ON {{ moodle_db_name }}.* TO '{{ moodle_db_user }}'@'localhost'; FLUSH PRIVILEGES;"
+  changed_when: false

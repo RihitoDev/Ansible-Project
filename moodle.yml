@@ -1,0 +1,8 @@
+---
+- name: Desplegar Moodle en openSUSE 16
+  hosts: servidores
+  become: true
+  gather_facts: true
+
+  roles:
+    - moodle

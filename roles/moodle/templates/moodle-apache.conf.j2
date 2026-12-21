@@ -1,0 +1,8 @@
+Alias /moodle "{{ moodle_dir }}"
+
+<Directory "{{ moodle_dir }}">
+    Options FollowSymLinks
+    AllowOverride All
+    DirectoryIndex index.php index.html
+    Require all granted
+</Directory>

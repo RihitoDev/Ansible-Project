@@ -1,0 +1,9 @@
+---
+- name: Instalar Apache y PHP para Moodle
+  ansible.builtin.import_tasks: apache_php.yml
+
+- name: Instalar y configurar MariaDB para Moodle
+  ansible.builtin.import_tasks: mariadb.yml
+
+- name: Desplegar e instalar Moodle
+  ansible.builtin.import_tasks: moodle.yml

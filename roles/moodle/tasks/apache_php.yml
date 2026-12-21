@@ -1,0 +1,83 @@
+---
+- name: Instalar Apache y PHP con extensiones requeridas por Moodle
+  ansible.builtin.zypper:
+    name:
+      - apache2
+      - apache2-mod_php8
+      - php8
+      - php8-cli
+      - php8-ctype
+      - php8-curl
+      - php8-dom
+      - php8-exif
+      - php8-fileinfo
+      - php8-gd
+      - php8-iconv
+      - php8-intl
+      - php8-mbstring
+      - php8-mysql
+      - php8-opcache
+      - php8-openssl
+      - php8-pdo
+      - php8-soap
+      - php8-sodium
+      - php8-tokenizer
+      - php8-xmlreader
+      - php8-xmlwriter
+      - php8-zip
+      - php8-zlib
+    state: present
+
+- name: Configurar Apache con MPM prefork
+  ansible.builtin.lineinfile:
+    path: /etc/sysconfig/apache2
+    regexp: '^APACHE_MPM='
+    line: 'APACHE_MPM="prefork"'
+  notify: Reiniciar apache2
+
+- name: Consultar modulos de Apache habilitados
+  ansible.builtin.command: a2enmod -l
+  register: moodle_apache_modules
+  changed_when: false
+  check_mode: false
+
+- name: Habilitar modulos php8 y rewrite en Apache
+  ansible.builtin.command: "a2enmod {{ item }}"
+  loop:
+    - php8
+    - rewrite
+  when: "item not in moodle_apache_modules.stdout.split()"
+  notify: Reiniciar apache2
+
+- name: Desplegar configuracion PHP para Moodle
+  ansible.builtin.template:
+    src: moodle-php.ini.j2
+    dest: /etc/php8/conf.d/99-moodle.ini
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reiniciar apache2
+
+- name: Desplegar configuracion Apache para Moodle
+  ansible.builtin.template:
+    src: moodle-apache.conf.j2
+    dest: /etc/apache2/conf.d/moodle.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reiniciar apache2
+
+- name: Habilitar e iniciar Apache
+  ansible.builtin.systemd:
+    name: apache2
+    enabled: true
+    state: started
+
+- name: Aplicar reinicio de Apache si hubo cambios
+  ansible.builtin.meta: flush_handlers
+
+- name: Abrir HTTP en el firewall
+  ansible.builtin.shell: >
+    if command -v firewall-cmd >/dev/null 2>&1; then
+    firewall-cmd --permanent --add-service=http && firewall-cmd --reload; fi
+  changed_when: false

@@ -1,0 +1,75 @@
+---
+- name: Instalar herramientas requeridas para despliegue de Moodle
+  ansible.builtin.zypper:
+    name:
+      - tar
+      - gzip
+      - cron
+    state: present
+
+- name: Crear directorio moodledata
+  ansible.builtin.file:
+    path: "{{ moodle_data_dir }}"
+    state: directory
+    owner: wwwrun
+    group: www
+    mode: '0770'
+
+- name: Descargar paquete estable de Moodle
+  ansible.builtin.get_url:
+    url: "{{ moodle_url }}"
+    dest: /tmp/moodle-latest.tgz
+    mode: '0644'
+
+- name: Descomprimir Moodle en el directorio web
+  ansible.builtin.unarchive:
+    src: /tmp/moodle-latest.tgz
+    dest: /srv/www/htdocs
+    remote_src: true
+    creates: "{{ moodle_dir }}/version.php"
+
+- name: Asignar permisos al directorio de Moodle
+  ansible.builtin.file:
+    path: "{{ moodle_dir }}"
+    owner: wwwrun
+    group: www
+    recurse: true
+
+- name: Ejecutar instalador CLI de Moodle
+  become: true
+  become_user: wwwrun
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/php
+      - "{{ moodle_dir }}/admin/cli/install.php"
+      - --non-interactive
+      - --agree-license
+      - --lang=es
+      - "--wwwroot=http://{{ ansible_host | default(ansible_default_ipv4.address) }}/moodle"
+      - "--dataroot={{ moodle_data_dir }}"
+      - --dbtype=mariadb
+      - --dbhost=localhost
+      - "--dbname={{ moodle_db_name }}"
+      - "--dbuser={{ moodle_db_user }}"
+      - "--dbpass={{ moodle_db_password }}"
+      - "--fullname={{ moodle_site_fullname }}"
+      - "--shortname={{ moodle_site_shortname }}"
+      - "--adminuser={{ moodle_admin_user }}"
+      - "--adminpass={{ moodle_admin_password }}"
+      - "--adminemail={{ moodle_admin_email }}"
+    creates: "{{ moodle_dir }}/config.php"
+
+- name: Configurar tarea cron para Moodle
+  ansible.builtin.cron:
+    name: "Moodle cron"
+    user: wwwrun
+    minute: "*"
+    job: "/usr/bin/php {{ moodle_dir }}/admin/cli/cron.php >/dev/null 2>&1"
+
+- name: Verificar acceso web a Moodle
+  ansible.builtin.uri:
+    url: http://127.0.0.1/moodle/
+    status_code:
+      - 200
+      - 303
+    follow_redirects: none

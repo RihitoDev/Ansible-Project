@@ -1,0 +1,14 @@
+---
+moodle_db_name: "moodle"
+moodle_db_user: "moodleuser"
+moodle_db_password: "moodle123"
+
+moodle_admin_user: "admin"
+moodle_admin_password: "Admin123!"
+moodle_admin_email: "admin@localhost.localdomain"
+moodle_site_fullname: "Moodle ASO"
+moodle_site_shortname: "Moodle"
+
+moodle_dir: "/srv/www/htdocs/moodle"
+moodle_data_dir: "/srv/www/moodledata"
+moodle_url: "https://download.moodle.org/download.php/direct/stable405/moodle-latest-405.tgz"

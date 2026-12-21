@@ -5,5 +5,9 @@
   gather_facts: true
 
   roles:
-    - postgresql
-    - lamp_samba
+    - role: postgresql
+      tags: ['postgresql']
+    - role: lamp_samba
+      tags: ['lamp_samba']
+    - role: moodle
+      tags: ['moodle']
