@@ -1,5 +1,4 @@
 ---
-# roles/lamp_samba/tasks/samba_share.yml
 
 - name: Instalar Samba
   ansible.builtin.zypper:

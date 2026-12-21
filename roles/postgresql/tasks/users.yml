@@ -1,5 +1,4 @@
 ---
-# roles/postgresql/tasks/users.yml
 
 - name: Establecer contrasena para el superusuario postgres
   become: true

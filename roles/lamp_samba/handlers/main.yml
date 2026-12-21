@@ -3,3 +3,8 @@
   ansible.builtin.systemd:
     name: smb
     state: restarted
+
+- name: Reiniciar vsftpd
+  ansible.builtin.systemd:
+    name: vsftpd
+    state: restarted

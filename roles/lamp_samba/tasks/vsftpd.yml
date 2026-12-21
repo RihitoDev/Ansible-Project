@@ -1,0 +1,27 @@
+---
+- name: Instalar vsftpd
+  ansible.builtin.zypper:
+    name: vsftpd
+    state: present
+
+- name: Desplegar vsftpd.conf desde plantilla
+  ansible.builtin.template:
+    src: vsftpd.conf.j2
+    dest: /etc/vsftpd.conf
+    owner: root
+    group: root
+    mode: '0644'
+    backup: true
+  notify: Reiniciar vsftpd
+
+- name: Habilitar e iniciar vsftpd
+  ansible.builtin.systemd:
+    name: vsftpd
+    enabled: true
+    state: started
+
+- name: Abrir FTP en el firewall
+  ansible.builtin.shell: >
+    if command -v firewall-cmd >/dev/null 2>&1; then
+    firewall-cmd --permanent --add-service=ftp && firewall-cmd --reload; fi
+  changed_when: false

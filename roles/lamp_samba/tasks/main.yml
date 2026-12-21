@@ -13,3 +13,6 @@
 
 - name: Configurar recurso compartido Samba
   ansible.builtin.import_tasks: samba_share.yml
+
+- name: Instalar y configurar vsftpd
+  ansible.builtin.import_tasks: vsftpd.yml
