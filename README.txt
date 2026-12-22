@@ -1,5 +1,5 @@
 GUIA RAPIDA - 2da INSTANCIA ANSIBLE (ROL MOODLE - openSUSE 16.0)
-Repositorio: https://github.com/BrunoSC32/Ansible-scripts-ASO.git
+Repositorio: https://github.com/RihitoDev/Ansible-Project.git
 
 ====================================================================
 ESCENARIOS SOPORTADOS
@@ -26,8 +26,8 @@ Anotar la IP de la interfaz de red y el usuario SSH con sudo.
 sudo zypper install -y git ansible openssh   # En openSUSE
 # (En Ubuntu/Debian: sudo apt update && sudo apt install -y git ansible openssh-client)
 
-git clone https://github.com/BrunoSC32/Ansible-scripts-ASO.git
-cd Ansible-scripts-ASO
+git clone https://github.com/RihitoDev/Ansible-Project.git
+cd Ansible-Project
 
 ====================================================================
 3. CONFIGURAR INVENTARIO (SIN USUARIO NI CONTRASENA VISIBLES)
