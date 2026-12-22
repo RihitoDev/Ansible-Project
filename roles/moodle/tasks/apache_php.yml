@@ -76,8 +76,10 @@
 - name: Aplicar reinicio de Apache si hubo cambios
   ansible.builtin.meta: flush_handlers
 
-- name: Abrir HTTP en el firewall
+- name: Abrir HTTP y HTTPS en el firewall
   ansible.builtin.shell: >
     if systemctl is-active firewalld >/dev/null 2>&1; then
-    firewall-cmd --permanent --add-service=http && firewall-cmd --reload; fi
+    firewall-cmd --permanent --add-service=http &&
+    firewall-cmd --permanent --add-service=https &&
+    firewall-cmd --reload; fi
   changed_when: false

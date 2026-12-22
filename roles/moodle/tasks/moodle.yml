@@ -4,6 +4,8 @@
     name:
       - tar
       - gzip
+      - unzip
+      - git
       - cron
     state: present
 
