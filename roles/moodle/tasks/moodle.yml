@@ -17,6 +17,19 @@
     group: www
     mode: '0770'
 
+- name: Configurar contexto SELinux para escritura en moodledata
+  ansible.builtin.shell: >
+    if [ -x /usr/sbin/getenforce ] && [ "$(/usr/sbin/getenforce)" != "Disabled" ]; then
+      if command -v semanage >/dev/null 2>&1; then
+        semanage fcontext -a -t httpd_sys_rw_content_t "{{ moodle_data_dir }}(/.*)?" 2>/dev/null ||
+        semanage fcontext -m -t httpd_sys_rw_content_t "{{ moodle_data_dir }}(/.*)?";
+        restorecon -R "{{ moodle_data_dir }}";
+      else
+        chcon -R -t httpd_sys_rw_content_t "{{ moodle_data_dir }}";
+      fi;
+    fi
+  changed_when: false
+
 - name: Verificar si Moodle ya esta extraido
   ansible.builtin.stat:
     path: "{{ moodle_dir }}/version.php"
